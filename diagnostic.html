@@ -714,7 +714,7 @@
     <div class="wl-tagline-small">Fix three things. Every week.</div>
     <div class="wl-content">
       <div class="wl-tagline">Find out exactly<br>what to <em>fix first.</em></div>
-      <div class="wl-sub">25 questions. About 6 minutes. A personalised report with 3 named actions you can act on this week.</div>
+      <div class="wl-sub">30 questions. About 7 minutes. A personalised report with 3 named actions you can act on this week.</div>
       <div class="wl-steps">
         <div class="wl-step wl-active" id="wl-s0"><div class="wl-step-num">1</div><div class="wl-step-text">Your location &amp; currency</div></div>
         <div class="wl-step" id="wl-s1"><div class="wl-step-num">2</div><div class="wl-step-text">About your business</div></div>
@@ -1095,11 +1095,16 @@
 const MODULES = [
   { id:'cashflow', name:'Cash & Financial Health', color:'#1F4E6B', bg:'#E7EFF4',
     tagline:'The foundation everything else rests on.',
-    intro:'Assesses your cash visibility, margin health, debtor management and financial awareness, the areas that most directly determine whether your business survives and grows.',
+    intro:'Assesses your cash visibility, buffer, margin, debtor management, tax set-aside, client reliance and cover if you can\'t trade, the areas that most directly determine whether your business survives and grows.',
     questions:[
       {id:'cf2',type:'choice',text:'When did you last know exactly how many weeks of cash runway you have?',opts:[{e:'😬',l:'Never or rarely',s:'No regular tracking',neg:true},{e:'📅',l:'Quarterly review',s:'Reactive, not proactive',neg:true},{e:'📊',l:'Monthly check',s:'Reasonable visibility',neg:false},{e:'⚡',l:'Weekly or daily',s:'Strong cash awareness',neg:false}]},
       {id:'cf3',type:'slider',text:'How confident are you that your gross margin is at or above your industry average?',lo:'Not at all',hi:'Very confident',default:5},
       {id:'cf4',type:'choice',text:'How long does it typically take to collect payment after invoicing?',opts:[{e:'✅',l:'Under 30 days',s:'Strong debtor management',neg:false},{e:'😐',l:'30–45 days',s:'Room to improve',neg:false},{e:'😬',l:'45–60 days',s:'Cash drag building',neg:true},{e:'🚨',l:'Over 60 days',s:'Significant cash risk',neg:true}]},
+      {id:'cf5',type:'choice',text:'If sales stopped tomorrow, how many weeks of fixed costs could you cover from the cash you hold now?',opts:[{e:'✅',l:'More than 12 weeks',s:'Strong cushion',neg:false},{e:'📊',l:'6 to 12 weeks',s:'Reasonable cushion',neg:false},{e:'😬',l:'2 to 6 weeks',s:'Thin cushion',neg:true},{e:'🚨',l:'Under 2 weeks',s:'No room for a bad month',neg:true}]},
+      {id:'cf6',type:'choice',text:'Do you set aside money for your tax payments as the money comes in?',textBy:{NZ:'Do you set aside money for GST, PAYE and provisional tax as it comes in?',AU:'Do you set aside money for GST, PAYG withholding and super as it comes in?',ZA:'Do you set aside money for VAT, PAYE and provisional tax as it comes in?'},opts:[{e:'✅',l:'Yes, into a separate account every week or month',s:'Tax money is protected',neg:false},{e:'😐',l:'Roughly, but it stays in the main account',s:'Easy to spend by mistake',neg:true},{e:'😬',l:'Only when the bill arrives',s:'Bills come as a surprise',neg:true},{e:'🚨',l:'We often struggle to pay on time',s:'Tax is funding the business',neg:true}]},
+      {id:'cf7',type:'choice',text:'What share of your revenue comes from your largest client?',opts:[{e:'✅',l:'Under 15%',s:'Well spread',neg:false},{e:'😐',l:'15 to 25%',s:'Some reliance',neg:false},{e:'😬',l:'25 to 40%',s:'Heavy reliance',neg:true},{e:'🚨',l:'Over 40%',s:'One client holds the business',neg:true}]},
+      {id:'cf8',type:'choice',text:'How often do you rely on an overdraft, a credit card or paying suppliers late to get through the month?',opts:[{e:'✅',l:'Never',s:'Cash covers the month',neg:false},{e:'😐',l:'Once or twice a year',s:'Occasional pinch',neg:false},{e:'😬',l:'Most months',s:'Regular shortfall',neg:true},{e:'🚨',l:'Every month',s:'Borrowing to operate',neg:true}]},
+      {id:'cf9',type:'choice',text:'If you couldn\'t trade for a month because of a fire, flood or system failure, would insurance cover your fixed costs?',opts:[{e:'✅',l:'Yes, business interruption cover checked in the last 12 months',s:'Protected',neg:false},{e:'😐',l:'We have it, but I\'m not sure it\'s enough',s:'Cover not tested',neg:true},{e:'😬',l:'No business interruption cover',s:'Fixed costs uncovered',neg:true},{e:'❓',l:'I don\'t know',s:'Unknown exposure',neg:true}]},
     ]
   },
   { id:'ops', name:'Operations & Delivery', color:'#1F4E6B', bg:'#E7EFF4',
@@ -1871,18 +1876,21 @@ const CW = {
        breach:'Under the Privacy Act 2020, a privacy breach that has caused or is likely to cause serious harm must be notified to the Privacy Commissioner and the people affected as soon as practicable.',
        emp:'Every employee must have a written employment agreement. Employment New Zealand has a free Employment Agreement Builder.',
        privacy:'The Privacy Act 2020 applies to every business that holds personal information. The Privacy Commissioner publishes free guidance on writing a privacy statement.',
+       taxShare:'If you are registered for GST, the GST alone is 3/23 of every GST-inclusive dollar you receive, about 13%.',
        insure:'ACC covers workplace injury, so focus the review on liability, professional indemnity and cyber cover.' },
   AU:{ tax:'BAS (GST and PAYG withholding) and super, which under Payday Super must now be paid with wages', payPlan:'a payment plan with the ATO',
        cyber:'cyber.gov.au', report:'report cybercrime through ReportCyber at cyber.gov.au/report',
        breach:'If your business is covered by the Privacy Act 1988 (generally turnover above A$3 million, plus some smaller businesses such as health service providers), an eligible data breach must be reported to the OAIC and the people affected.',
        emp:'Check each contract states the correct award and classification. The Fair Work Ombudsman\'s free Pay and Conditions Tool checks award rates.',
        privacy:'Most businesses with turnover under A$3 million are exempt from the Privacy Act 1988, but not all (health service providers are covered, for example). Check whether it applies to you, and if it does, use the OAIC\'s guidance.',
+       taxShare:'If you are registered for GST, the GST alone is 1/11 of every GST-inclusive dollar you receive, about 9%.',
        insure:'Workers compensation insurance is compulsory for employers in every state and territory, so check it alongside liability, professional indemnity and cyber cover.' },
   ZA:{ tax:'VAT, monthly EMP201 (PAYE, UIF and SDL) and provisional tax', payPlan:'a payment arrangement with SARS',
        cyber:'your bank and SABRIC', report:'report fraud to your bank straight away, and to the SAPS if money was lost',
        breach:'Under POPIA, if personal information has been accessed or acquired by an unauthorised person, you must notify the Information Regulator and the people affected as soon as reasonably possible.',
        emp:'The Basic Conditions of Employment Act requires written particulars of employment for each employee.',
        privacy:'POPIA applies to every business that processes personal information. Register your Information Officer with the Information Regulator and publish a privacy notice.',
+       taxShare:'If you are registered for VAT, the VAT alone is 15/115 of every VAT-inclusive rand you receive, about 13%.',
        insure:'If you employ staff, confirm you are registered with the Compensation Fund under COIDA, then review liability, professional indemnity and cyber cover.' }
 };
 function cw(key){ var c = (userData && CW[userData.countryCode]) ? userData.countryCode : 'NZ'; return CW[c][key]; }
@@ -1895,6 +1903,11 @@ const FINDINGS = {
   cf2:[["You rarely or never work out how many weeks of cash you have left.",3],["You check your cash runway quarterly, which can be too late to act on a shortfall.",2],null,null],
   cf3:'You\'re not confident your gross margin is where it should be, which usually means it isn\'t being measured by service or product.',
   cf4:[null,null,["Clients take 45 to 60 days to pay, so you are funding their cash flow.",2],["Clients take over 60 days to pay. That is a serious drain on your cash.",3]],
+  cf5:[null,null,["Your cash would cover fixed costs for less than six weeks if sales stopped, which leaves little room for a slow month.",2],["Your cash would cover less than two weeks of fixed costs, so one late payment or quiet week could leave you short.",3]],
+  cf6:[null,["You allow for tax, but the money sits in your main account where it is easy to spend.",1],["You find the tax money when the bill arrives, so each due date puts pressure on cash.",2],["You often struggle to pay tax on time, which means tax money is being used to run the business.",3]],
+  cf7:[null,null,["One client brings in a quarter or more of your revenue, so losing them would hurt cash quickly.",2],["One client brings in over 40% of your revenue. If they leave or pay late, the whole business feels it.",3]],
+  cf8:[null,null,["Most months you lean on an overdraft, a card or late supplier payments to get through.",2],["Every month relies on borrowing or paying suppliers late, so the business is short of cash by design.",3]],
+  cf9:[null,["You have business interruption cover but haven't checked it would cover your fixed costs.",1],["You have no business interruption cover, so a month without trading would come straight out of your own cash.",3],["You don't know whether insurance would cover your costs if you couldn't trade.",2]],
   op2:[null,null,["Decisions take a week or more, which slows delivery and frustrates clients.",2],["Decisions are often deferred, so work queues up waiting on them.",3]],
   op3:'You are regularly stepping in to fix things your team should be able to handle.',
   op4:[null,null,["Old problems and rework come up fairly often, which quietly eats time and margin.",2],["Old problems and rework happen every week. That is paid time spent doing the same job twice.",3]],
@@ -1925,6 +1938,11 @@ function fixFor(qid){
     cf2:{t:'Calculate your cash runway and check it weekly', time:'60 minutes', steps:['Note today\'s balance across all business accounts, then subtract every committed payment in the next 60 days: wages, rent, suppliers and '+cw('tax')+'.','Divide what\'s left by your average weekly costs. That is your runway in weeks.','Book 15 minutes every Monday to update that one number.'], done:'You can state your runway in weeks and the Monday check is booked.'},
     cf3:{t:'Work out the margin on your two biggest lines', time:'2 hours', steps:['Pick the two services or products that bring in the most revenue.','For each, add up direct costs: staff hours at cost, subcontractors, materials.','Compare the margin percentages side by side and note which one you would rather sell more of.'], done:'You have a margin percentage for both lines, written down.'},
     cf4:{t:'Chase every invoice over 30 days', time:'90 minutes', steps:['Run an aged debtors report from your accounting software.','Phone the three largest overdue accounts rather than emailing.','Turn on automatic reminders at the due date and seven days after, and add a payment link to your invoices. Check what your terms of trade say about interest on late payment.'], done:'The three largest debtors have been called and reminders are switched on.'},
+    cf5:{t:'Start a cash reserve', time:'45 minutes', steps:['Add up your fixed costs for a normal month: rent, wages, loan repayments, insurance and subscriptions.','Open a separate savings account and set a first target of one month\'s fixed costs.','Set up an automatic weekly transfer into it, even a small one, on the day after you usually get paid.'], done:'The account is open, the target is written down and the first transfer has gone through.'},
+    cf6:{t:'Ring-fence your tax money', time:'45 minutes', steps:['Open a separate account just for tax, and name it so it is obvious.','Ask your accountant what share of each payment you receive to set aside for tax. '+cw('taxShare'),'Transfer that share every time money comes in, or once a week, and pay every tax bill from that account only.'], done:'The tax account is open and the first transfer is made at the agreed rate.'},
+    cf7:{t:'Reduce your reliance on one client', time:'60 minutes', steps:['List your five largest clients and each one\'s share of revenue over the last 12 months.','For the largest, check what notice they must give and how quickly they pay, and note what you would cut if they left.','Pick one action this month to win work from someone new: ask one satisfied smaller client for a referral.'], done:'You know each top client\'s share, the notice terms are checked and one action is under way.'},
+    cf8:{t:'Find out why the month runs short', time:'90 minutes', steps:['Go through the last three months of bank statements and mark each day the balance went into overdraft or onto a card.','Next to each one, note the cause: a late client, a large bill, or money in and out on the wrong days.','Fix the biggest cause first. Move a payment date, ask a supplier for terms that match when you get paid, or talk to your bank before the next short month, not during it.'], done:'You know the main cause of the shortfall and one change is agreed.'},
+    cf9:{t:'Check what keeps paying if you can\'t trade', time:'60 minutes', steps:['Find your policy schedule and check whether business interruption cover is listed, how much it pays and for how long.','Work out your fixed costs for three months, the costs that keep running when sales stop.','Send both to your broker or insurer and ask whether the cover would meet them.'], done:'You know whether you have the cover, how long it lasts and whether it meets three months of fixed costs.'},
     op2:{t:'Set a two-day rule for client decisions', time:'60 minutes', steps:['List the decisions currently waiting and who they are waiting on.','Decide what your team can approve without you, including a spending limit.','Agree that client decisions get an answer within two working days.'], done:'The waiting list is cleared and the approval limits are written down.'},
     op3:{t:'Hand one recurring problem back to the team', time:'60 minutes', steps:['List the things you stepped in on over the last two weeks.','Pick the most frequent one and write down how you would handle it.','Agree who owns it from now on and when they should come to you.'], done:'Someone else owns it and knows when to escalate.'},
     op4:{t:'Fix your most common repeat problem', time:'90 minutes', steps:['List the problems that came up more than once last month, and any jobs that had to be redone.','Pick the most common one and find the cause: an unclear brief, a missing check, a handover.','Write down the fix or add one check where it goes wrong, and share it with the team.'], done:'The fix is written, shared and has been used at least once.'},
@@ -1955,6 +1973,11 @@ const LEAVE = {
   cf2:'A cash shortfall tends to show up only when a payment bounces, by which point the options are fewer and dearer.',
   cf3:'You may keep putting effort into the work that earns the least, without knowing it.',
   cf4:'Late payers tend to get later, and the money you are owed keeps funding someone else\'s business instead of yours.',
+  cf5:'A slow month or a large unexpected bill has to come out of money already committed to wages and suppliers.',
+  cf6:'Each tax due date competes with wages and suppliers for the same money, and late payment adds penalties and interest.',
+  cf7:'The business stays exposed to one client\'s decisions, and you may only find out how exposed when they change supplier.',
+  cf8:'Interest and card fees keep eating margin, and suppliers paid late may tighten your terms or ask for payment upfront.',
+  cf9:'You may only find out the cover falls short after something has already stopped you trading.',
   op2:'Work keeps stalling while clients wait, and the delays land back on you.',
   op3:'You stay the bottleneck for the same problem, and the team keeps waiting for you to step in.',
   op4:'The same problem keeps costing time and goodwill every time it repeats.',
@@ -2410,16 +2433,16 @@ function fxCount(name){
 document.addEventListener('DOMContentLoaded', function(){ if(COUNTER_CODE) document.querySelectorAll('.fx-count-note').forEach(function(e){ e.hidden = false; }); });
 
 // ══ SAMPLE REPORT: diagnostic.html?sample=1 shows a full example for a made-up business ══
-const SAMPLE_ANSWERS = {cf2:1, cf3:5, cf4:2, op2:1, op3:6, op4:1, tm1:6, tm2:2, tm3:7, tm4:1, gr1:5, gr2:2, gr3:4, gr4:0, di1:4, di2:1, cy1:2, cy2:1, cy3:3, cy4:1, cy6:3, co1:1, co2:1, co3:2, co4:1};
+const SAMPLE_ANSWERS = {cf2:1, cf3:5, cf4:2, cf5:2, cf6:1, cf7:2, cf8:2, cf9:1, op2:1, op3:6, op4:1, tm1:6, tm2:2, tm3:7, tm4:1, gr1:5, gr2:2, gr3:4, gr4:0, di1:4, di2:1, cy1:2, cy2:1, cy3:3, cy4:1, cy6:3, co1:1, co2:1, co3:2, co4:1};
 // One made-up business per country, so each owner sees an example from home.
 const SAMPLE_BIZ = {
   NZ:{ name:'Sam',   biz:'Harbour Electrical', place:'Auckland',     sector:'Construction & Trades', revenue:'1M – 3M', staff:'6–20' },
   // A Brisbane cafe: takings arrive at the till, so debtors are fine; the pressure is margin, pricing, the award and key staff.
   AU:{ name:'Jess',  biz:'Wattle & Ward Café', place:'Brisbane',     sector:'Hospitality & Tourism', revenue:'500K – 1M', staff:'6–20',
-       answers:{cf2:2, cf3:3, cf4:0, op2:0, op3:8, op4:1, tm1:5, tm2:2, tm3:5, tm4:1, gr1:5, gr2:2, gr3:4, gr4:0, di1:6, di2:1, cy1:0, cy2:0, cy3:2, cy4:1, cy6:1, co1:0, co2:1, co3:1, co4:0} },
+       answers:{cf2:2, cf3:3, cf4:0, cf5:2, cf6:1, cf7:0, cf8:1, cf9:1, op2:0, op3:8, op4:1, tm1:5, tm2:2, tm3:5, tm4:1, gr1:5, gr2:2, gr3:4, gr4:0, di1:6, di2:1, cy1:0, cy2:0, cy3:2, cy4:1, cy6:1, co1:0, co2:1, co3:1, co4:0} },
   // A Cape Town tour operator: deposits up front, but a seasonal winter dip, guest passport details held, and seasonal guides on old contracts.
   ZA:{ name:'Thabo', biz:'Fynbos Coast Tours', place:'Cape Town',    sector:'Hospitality & Tourism', revenue:'3M – 10M', staff:'6–20',
-       answers:{cf2:0, cf3:5, cf4:0, op2:0, op3:7, op4:1, tm1:4, tm2:2, tm3:6, tm4:1, gr1:6, gr2:1, gr3:5, gr4:2, di1:4, di2:1, cy1:1, cy2:0, cy3:1, cy4:2, cy6:2, co1:0, co2:2, co3:2, co4:0} }
+       answers:{cf2:0, cf3:5, cf4:0, cf5:1, cf6:0, cf7:1, cf8:1, cf9:2, op2:0, op3:7, op4:1, tm1:4, tm2:2, tm3:6, tm4:1, gr1:6, gr2:1, gr3:5, gr4:2, di1:4, di2:1, cy1:1, cy2:0, cy3:1, cy4:2, cy6:2, co1:0, co2:2, co3:2, co4:0} }
 };
 // The same sample in another industry: diagnostic.html?sample=1&country=ZA&sector=agri
 const SAMPLE_SECTOR = {
