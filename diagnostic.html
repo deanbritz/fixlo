@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FIXLO™, Business Diagnostic</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20150%20150%22%3E%3Crect%20width%3D%22150%22%20height%3D%22150%22%20rx%3D%2222%22%20fill%3D%22%231F4E6B%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2286%22%20width%3D%2222%22%20height%3D%2234%22%20rx%3D%223%22%20fill%3D%22%23F1EFEA%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2262%22%20width%3D%2222%22%20height%3D%2258%22%20rx%3D%223%22%20fill%3D%22%23F1EFEA%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2234%22%20width%3D%2222%22%20height%3D%2286%22%20rx%3D%223%22%20fill%3D%22%23F1EFEA%22/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -685,6 +686,15 @@
   .fix-sector { margin-top:12px; padding:10px 14px; background:var(--brand-soft); border-left:3px solid var(--brand); border-radius:3px; font-size:14px; color:var(--ink-mid); line-height:1.55; }
   .fix-sector b { color:var(--ink); }
   .exec-para { margin:0 0 12px; } .exec-para:last-child { margin-bottom:0; }
+
+  /* ── FIXLO Advisory logo in the header (Nov 2026). Visual only. ── */
+  .brand-lockup { align-items:center; gap:10px 14px; }
+  .brand-lockup .logo-mark { display:block; width:38px; height:38px; flex:none; }
+  .brand-lockup .logo-words { display:flex; flex-direction:column; line-height:1; }
+  .brand-lockup .logo { font-family:'Source Sans 3','Segoe UI',system-ui,-apple-system,sans-serif; font-weight:800; font-size:25px; line-height:1; letter-spacing:-0.2px; color:var(--ink); }
+  .brand-lockup .logo-sub { font-size:10.5px; font-weight:600; line-height:1; letter-spacing:3.6px; text-transform:uppercase; color:var(--brand, #1F4E6B); margin-top:4px; }
+  .brand-lockup .tagline { padding-left:14px; border-left:1px solid var(--border); line-height:1.3; }
+  .brand-lockup:focus-visible { outline:3px solid var(--brand, #1F4E6B); outline-offset:4px; border-radius:2px; }
 </style>
 </head>
 <body>
@@ -692,7 +702,7 @@
 <!-- API key removed. Never put a secret key in a public page. -->
 
 <nav>
-  <a class="brand-lockup" href="./"><span class="logo">FIX<span>LO</span>™</span><span class="tagline">Fix three things. Every week.</span></a>
+  <a class="brand-lockup" href="./" aria-label="FIXLO Advisory, home"><svg class="logo-mark" viewBox="0 0 150 150" width="38" height="38" aria-hidden="true" focusable="false"><rect width="150" height="150" rx="22" fill="#1F4E6B"/><rect x="30" y="86" width="22" height="34" rx="3" fill="#F1EFEA"/><rect x="64" y="62" width="22" height="58" rx="3" fill="#F1EFEA"/><rect x="98" y="34" width="22" height="86" rx="3" fill="#F1EFEA"/></svg><span class="logo-words"><span class="logo">FIXLO</span><span class="logo-sub">Advisory</span></span><span class="tagline">Fix three things. Every week.</span></a>
   <div class="nav-tag" id="nav-price-tag">Business Diagnostic</div>
 </nav>
 
@@ -712,9 +722,9 @@
       </div>
     </div>
     <div class="wl-price">
-      <div class="wl-price-label">One-time investment</div>
-      <div class="wl-price-amount" id="wl-price">$49 NZD</div>
-      <div class="wl-price-note" id="wl-price-note">Counts as week one of FIXLO Weekly, NZ$129 a month (coming soon)</div>
+      <div class="wl-price-label">Your diagnostic</div>
+      <div class="wl-price-amount" id="wl-price">Free</div>
+      <div class="wl-price-note" id="wl-price-note">No payment, no login. FIXLO Weekly, NZ$129 a month, will start with a free trial (coming soon)</div>
       <a class="wl-sample-link" id="wl-sample-link" href="diagnostic.html?sample=1">See a full sample report first, free</a>
     </div>
   </div>
@@ -730,23 +740,23 @@
         <div class="wp-dot wp-inactive"></div>
       </div>
       <div class="wp-title">Where are you<br><em>based?</em></div>
-      <div class="wp-sub">Choose your country. It sets your price and currency, and the tax, privacy and employment rules used in your report.</div>
+      <div class="wp-sub">Choose your country. It sets your currency and the tax, privacy and employment rules used in your report.</div>
       <div class="wp-guess" id="wp-guess" hidden></div>
       <div class="country-grid">
-        <div class="country-card" onclick="selectCountry(this,'NZ','$49 NZD','NZD')" data-code="NZ">
+        <div class="country-card" onclick="selectCountry(this,'NZ','Free','NZD')" data-code="NZ">
           <span class="cc-flag">🇳🇿</span>
           <div class="cc-name">New Zealand</div>
-          <div class="cc-currency">NZD · $49</div>
+          <div class="cc-currency">NZD · Free</div>
         </div>
-        <div class="country-card" onclick="selectCountry(this,'AU','$40 AUD','AUD')" data-code="AU">
+        <div class="country-card" onclick="selectCountry(this,'AU','Free','AUD')" data-code="AU">
           <span class="cc-flag">🇦🇺</span>
           <div class="cc-name">Australia</div>
-          <div class="cc-currency">AUD · $40</div>
+          <div class="cc-currency">AUD · Free</div>
         </div>
-        <div class="country-card" onclick="selectCountry(this,'ZA','R450 ZAR','ZAR')" data-code="ZA">
+        <div class="country-card" onclick="selectCountry(this,'ZA','Free','ZAR')" data-code="ZA">
           <span class="cc-flag">🇿🇦</span>
           <div class="cc-name">South Africa</div>
-          <div class="cc-currency">ZAR · R450</div>
+          <div class="cc-currency">ZAR · Free</div>
         </div>
       </div>
       <div class="wp-btn-row">
@@ -1044,7 +1054,7 @@
     <div class="upgrade-box">
       <div class="ub-eyebrow">Want this every Monday, automatically?</div>
       <h3 class="ub-title">FIXLO Weekly is<br><em>coming soon.</em></h3>
-      <p class="ub-sub">We're building the full subscription, NZ$129, A$105 or R1,200 a month: live financial data from your accounting system, weekly benchmark scoring, and your 3 most important weekly fixes sent automatically to you every Monday at 6am your time. Each week builds on the last, with clear actions ready to go, so you don't have to plan anything yourself. Step by step, your business performance and resilience improve. This diagnostic is your week one: what you paid for it comes off your first month. Join the waitlist to be first.</p>
+      <p class="ub-sub">We're building the full subscription, NZ$129, A$105 or R1,200 a month: live financial data from your accounting system, weekly benchmark scoring, and your 3 most important weekly fixes sent automatically to you every Monday at 6am your time. Each week builds on the last, with clear actions ready to go, so you don't have to plan anything yourself. Step by step, your business performance and resilience improve. It will start with a free trial, so you can see your weekly fixes before you pay anything. Join the waitlist to be first.</p>
       <div class="ub-features">
         <span class="ub-feat">Weekly 3-fix Monday brief</span>
         <span class="ub-feat">Live Xero / MYOB data</span>
@@ -1260,7 +1270,7 @@ function benchmarkCompare(value, metric, benchmark) {
 }
 
 // ── WIZARD STATE ──
-let wizardCountry = { code:'NZ', price:'$49 NZD', currency:'NZD', name:'New Zealand' };
+let wizardCountry = { code:'NZ', price:'Free', currency:'NZD', name:'New Zealand' };
 
 function selectCountry(el, code, price, currency) {
   document.querySelectorAll('.country-card').forEach(c => c.classList.remove('cc-selected'));
@@ -1271,7 +1281,7 @@ function selectCountry(el, code, price, currency) {
   document.getElementById('wl-price').textContent = price;
   var weekly = {NZ:'NZ$129', AU:'A$105', ZA:'R1,200'}[code];
   var pn = document.getElementById('wl-price-note');
-  if(pn && weekly) pn.textContent = (PAY_LINKS[code] ? 'Answer the questions and see your seven scores free. Pay only to unlock your three fixes. ' : '') + 'Counts as week one of FIXLO Weekly, ' + weekly + ' a month (coming soon)';
+  if(pn && weekly) pn.textContent = (PAY_LINKS[code] ? 'Answer the questions and see your seven scores free. Pay only to unlock your three fixes. ' : '') + 'No payment, no login. FIXLO Weekly, ' + weekly + ' a month, will start with a free trial (coming soon)';
   ['wl-sample-link','wp-sample-link'].forEach(function(id){ var a = document.getElementById(id); if(a) a.href = 'diagnostic.html?sample=1&country=' + code; });
   const hint = document.getElementById('rev-currency-hint');
   if(hint) hint.textContent = currency;
@@ -1304,9 +1314,9 @@ function updateWizardSidebar(activeStep) {
 }
 
 const COUNTRY_DATA = {
-  'NZ': { currency:'NZD', symbol:'$', price:'49', label:'$49 NZD', countryName:'New Zealand' },
-  'AU': { currency:'AUD', symbol:'$', price:'40', label:'$40 AUD', countryName:'Australia' },
-  'ZA': { currency:'ZAR', symbol:'R', price:'450', label:'R450 ZAR', countryName:'South Africa' },
+  'NZ': { currency:'NZD', symbol:'$', price:'0', label:'Free', countryName:'New Zealand' },
+  'AU': { currency:'AUD', symbol:'$', price:'0', label:'Free', countryName:'Australia' },
+  'ZA': { currency:'ZAR', symbol:'R', price:'0', label:'Free', countryName:'South Africa' },
 };
 
 function updatePriceDisplay(countryCode) {
@@ -1509,7 +1519,7 @@ async function generateReport() {
     }).join('\n');
   }).join('\n\n');
 
-  const prompt = `You are a highly experienced business advisor with 25 years of SME consulting experience across ${userData.sector}, including cyber security risk assessment for SMEs. You have just completed a detailed diagnostic assessment of ${userData.biz} and you are now writing a premium paid report for ${userData.name}. This owner has paid $49 for this report and expects the kind of sharp, specific, commercially-grounded advice they would get from a senior consultant charging $500/hour.
+  const prompt = `You are a highly experienced business advisor with 25 years of SME consulting experience across ${userData.sector}, including cyber security risk assessment for SMEs. You have just completed a detailed diagnostic assessment of ${userData.biz} and you are now writing a premium paid report for ${userData.name}. This owner expects the kind of sharp, specific, commercially-grounded advice they would get from a senior consultant charging $500/hour.
 
 CRITICAL RULES:
 - Never write generic advice. Every sentence must be specific to THIS business, THIS sector, THESE answers.

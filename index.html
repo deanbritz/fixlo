@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FIXLO | Three things to fix in your business this week</title>
 <meta name="description" content="A practical check across seven areas of your business. 25 questions, about 6 minutes. Get a scored report, three named fixes and a seven-day plan.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20150%20150%22%3E%3Crect%20width%3D%22150%22%20height%3D%22150%22%20rx%3D%2222%22%20fill%3D%22%231F4E6B%22/%3E%3Crect%20x%3D%2230%22%20y%3D%2286%22%20width%3D%2222%22%20height%3D%2234%22%20rx%3D%223%22%20fill%3D%22%23F1EFEA%22/%3E%3Crect%20x%3D%2264%22%20y%3D%2262%22%20width%3D%2222%22%20height%3D%2258%22%20rx%3D%223%22%20fill%3D%22%23F1EFEA%22/%3E%3Crect%20x%3D%2298%22%20y%3D%2234%22%20width%3D%2222%22%20height%3D%2286%22%20rx%3D%223%22%20fill%3D%22%23F1EFEA%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -140,13 +141,22 @@
 .sec-chip:not(.on):hover { border-color:var(--brand, #1F4E6B); color:var(--brand, #1F4E6B); }
 .cr-switch { display:block; margin-top:6px; font-size:13px; color:var(--ink-light); }
 .cr-switch a { color:var(--brand, #1F4E6B); text-decoration:underline; margin-left:8px; white-space:nowrap; }
+
+  /* ── FIXLO Advisory logo in the header (Nov 2026). Visual only. ── */
+  .brand-lockup { align-items:center; gap:10px 14px; }
+  .brand-lockup .logo-mark { display:block; width:38px; height:38px; flex:none; }
+  .brand-lockup .logo-words { display:flex; flex-direction:column; line-height:1; }
+  .brand-lockup .logo { font-family:'Source Sans 3','Segoe UI',system-ui,-apple-system,sans-serif; font-weight:800; font-size:25px; line-height:1; letter-spacing:-0.2px; color:var(--ink); }
+  .brand-lockup .logo-sub { font-size:10.5px; font-weight:600; line-height:1; letter-spacing:3.6px; text-transform:uppercase; color:var(--brand, #1F4E6B); margin-top:4px; }
+  .brand-lockup .tagline { padding-left:14px; border-left:1px solid var(--border); line-height:1.3; }
+  .brand-lockup:focus-visible { outline:3px solid var(--brand, #1F4E6B); outline-offset:4px; border-radius:2px; }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand-lockup" href="./"><span class="logo">FIX<span>LO</span>™</span><span class="tagline">Fix three things. Every week.</span></a>
+    <a class="brand-lockup" href="./" aria-label="FIXLO Advisory, home"><svg class="logo-mark" viewBox="0 0 150 150" width="38" height="38" aria-hidden="true" focusable="false"><rect width="150" height="150" rx="22" fill="#1F4E6B"/><rect x="30" y="86" width="22" height="34" rx="3" fill="#F1EFEA"/><rect x="64" y="62" width="22" height="58" rx="3" fill="#F1EFEA"/><rect x="98" y="34" width="22" height="86" rx="3" fill="#F1EFEA"/></svg><span class="logo-words"><span class="logo">FIXLO</span><span class="logo-sub">Advisory</span></span><span class="tagline">Fix three things. Every week.</span></a>
     <a class="btn small" href="diagnostic.html">Start the assessment</a>
   </div>
 </header>
@@ -160,9 +170,9 @@
       <p class="country-rule" id="country-rule"><b>Written for your country.</b> <span id="country-rule-text">In New Zealand, Inland Revenue adds interest and late payment penalties to overdue GST and PAYE, so a cash gap quickly turns into a tax debt.</span>
         <span class="cr-switch" id="cr-switch">Not in New Zealand? <a href="#" data-c="AU">Australia</a> <a href="#" data-c="ZA">South Africa</a></span></p>
       <div class="cta-row">
-        <a class="btn" href="diagnostic.html">Start the assessment</a>
+        <a class="btn" href="diagnostic.html">Start the free assessment</a>
         <a class="btn outline" href="diagnostic.html?sample=1">See a sample report</a>
-        <span class="cta-note">NZ$49 · A$40 · R450 · counts as week one of FIXLO Weekly</span>
+        <span class="cta-note">Free for businesses in New Zealand, Australia and South Africa</span>
       </div>
       <div class="facts">
         <span>25 questions</span>
@@ -239,7 +249,7 @@
     <div>
       <p class="eyebrow">Coming soon: FIXLO Weekly</p>
       <h2>Your next three fixes, in your inbox every Monday at 6am.</h2>
-      <p>The full subscription, NZ$129, A$105 or R1,200 a month, connects to your online accounting system and sends your 3 most important weekly fixes to you automatically. Each week builds on the last, with clear actions ready to go, so you don't have to plan anything yourself. Step by step, your business performance and resilience improve. Your diagnostic is week one: what you paid for it comes off your first month.</p>
+      <p>The full subscription, NZ$129, A$105 or R1,200 a month, connects to your online accounting system and sends your 3 most important weekly fixes to you automatically. Each week builds on the last, with clear actions ready to go, so you don't have to plan anything yourself. Step by step, your business performance and resilience improve. It will start with a free trial, so you can see your weekly fixes before you pay anything.</p>
       <form class="wl-form" id="wl-form" novalidate>
         <label class="wl-field" for="wl-email"><span>Your email</span><input id="wl-email" type="email" autocomplete="email" required placeholder="you@yourbusiness.co.nz"></label>
         <input id="wl-hp" class="wl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -274,7 +284,7 @@
       <h2>Ready to find your first three fixes?</h2>
       <p>About six minutes. Questions? Email <a href="mailto:dean@fixlo-advisory.com">dean@fixlo-advisory.com</a></p>
     </div>
-    <a class="btn" href="diagnostic.html">Start the assessment</a>
+    <a class="btn" href="diagnostic.html">Start the free assessment</a>
   </div>
 </section>
 
