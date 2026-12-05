@@ -695,6 +695,41 @@
   .brand-lockup .logo-sub { font-size:10.5px; font-weight:600; line-height:1; letter-spacing:3.6px; text-transform:uppercase; color:var(--brand, #1F4E6B); margin-top:4px; }
   .brand-lockup .tagline { padding-left:14px; border-left:1px solid var(--border); line-height:1.3; }
   .brand-lockup:focus-visible { outline:3px solid var(--brand, #1F4E6B); outline-offset:4px; border-radius:2px; }
+
+  /* ── Weekly check-in, progress and "what your fixes could do" (Dec 2026) ── */
+  #checkin-screen { display:none; max-width:680px; margin:0 auto; padding:48px 24px 64px; }
+  .ci-eyebrow { font-size:14px; font-weight:700; color:var(--brand); margin-bottom:8px; }
+  .ci-title { font-size:30px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+  .ci-sub { font-size:16px; color:var(--ink-mid); line-height:1.6; margin-bottom:22px; }
+  .ci-list { display:flex; flex-direction:column; gap:10px; margin-bottom:24px; }
+  .ci-item { display:flex; gap:14px; align-items:flex-start; background:#fff; border:1px solid var(--border); border-radius:4px; padding:14px 16px; cursor:pointer; }
+  .ci-item input { width:20px; height:20px; margin-top:2px; accent-color:var(--brand); flex:none; }
+  .ci-item b { display:block; font-size:16px; color:var(--ink); }
+  .ci-item small { display:block; font-size:13px; color:var(--ink-light); margin-top:2px; }
+  .ci-item.checked { border-color:var(--green); background:var(--green-soft); }
+  .ci-actions { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; }
+  .ci-note { font-size:13px; color:var(--ink-light); margin-top:18px; line-height:1.55; }
+  .ci-fresh { background:none; border:none; color:var(--brand); text-decoration:underline; font:inherit; font-size:14px; cursor:pointer; padding:0; }
+  .carry-note { font-size:14px; line-height:1.5; margin:-6px 0 14px; padding:8px 12px; border-radius:3px; }
+  .carry-note.done { background:var(--green-soft); color:var(--green); }
+  .carry-note.open { background:#FBF6EC; color:var(--amber); }
+  .score-delta { font-size:12px; font-weight:600; margin-top:4px; }
+  .score-delta.up { color:var(--green); } .score-delta.down { color:var(--accent); } .score-delta.flat { color:var(--ink-light); }
+  .trend { margin-top:22px; padding-top:18px; border-top:1px solid var(--border); }
+  .trend h3 { font-size:17px; margin:0 0 4px; color:var(--ink); }
+  .trend p { font-size:13px; color:var(--ink-light); margin:0 0 10px; }
+  .proj-section { padding:32px 48px 36px; border-bottom:1px solid var(--border); background:#fff; }
+  .proj-lead { font-size:15px; color:var(--ink-mid); line-height:1.6; margin:0 0 18px; max-width:680px; }
+  .proj-row { display:grid; grid-template-columns:200px minmax(0,1fr) 120px; gap:14px; align-items:center; padding:10px 0; border-top:1px solid var(--border); }
+  .proj-name { font-size:15px; font-weight:600; color:var(--ink); }
+  .proj-track { position:relative; height:12px; background:var(--cream-deep); border-radius:2px; overflow:hidden; }
+  .proj-now { position:absolute; left:0; top:0; bottom:0; background:var(--brand); }
+  .proj-gain { position:absolute; top:0; bottom:0; background:var(--green); opacity:0.55; }
+  .proj-nums { font-size:15px; font-weight:700; color:var(--ink); text-align:right; white-space:nowrap; }
+  .proj-nums span { color:var(--green); }
+  .proj-foot { font-size:12.5px; color:var(--ink-light); margin-top:14px; line-height:1.55; max-width:720px; }
+  @media (max-width:700px) { .proj-section { padding:24px 16px 28px; } .proj-section .section-band { margin:-24px -16px 18px !important; } .proj-row { grid-template-columns:minmax(0,1fr) 96px; } .proj-track { grid-column:1 / -1; order:3; } }
+  @media print { #checkin-screen { display:none !important; } }
 </style>
 </head>
 <body>
@@ -850,6 +885,19 @@
 
 
 
+<!-- ══ WEEKLY CHECK-IN (returning owners; everything stays on this device) ══ -->
+<div id="checkin-screen">
+  <div class="ci-eyebrow">Your weekly check-in</div>
+  <div class="ci-title" id="ci-title">Welcome back.</div>
+  <div class="ci-sub" id="ci-sub">Did you finish last week's three fixes?</div>
+  <div class="ci-list" id="ci-list"></div>
+  <div class="ci-actions">
+    <button class="wp-btn-next" type="button" style="flex:0 0 auto" onclick="unlockWeek()">Unlock this week's three fixes →</button>
+    <button class="ci-fresh" type="button" onclick="startFresh()">Start a fresh assessment instead</button>
+  </div>
+  <p class="ci-note">Your last answers are filled in for you, so updating them takes a couple of minutes. Anything you didn't finish stays on your list. Your check-in is saved on this device only and never sent to FIXLO.</p>
+</div>
+
 <!-- ══ ASSESSMENT ══ -->
 <div id="assessment-screen">
   <div class="aw">
@@ -927,6 +975,7 @@
     <div class="scorecard-section">
       <div class="scorecard-grid" id="scores-grid"></div>
       <p class="score-note"><b>How scores work.</b> Multiple-choice answers score 88, 65, 35 or 10, from best to worst. Ratings from 1 to 10 score 10 to 100. Each area's score is the average of its answers, and the overall score is the average of the seven areas. 70 or more is Strong, 45 to 69 Needs attention, and under 45 Critical. The score shows where to look first. It is not a financial or credit measure.</p>
+      <div id="trend-wrap"></div>
       <div class="scorecard-legend">
         <div class="scorecard-legend-item"><div class="legend-pip" style="background:var(--green)"></div>70–100 Strong</div>
         <div class="scorecard-legend-item"><div class="legend-pip" style="background:var(--amber)"></div>45–69 Needs attention</div>
@@ -999,6 +1048,7 @@
       <span class="section-band-sub">Cash first · then your biggest risks</span>
     </div>
     <div class="fixes-section" id="fix-cards"></div>
+    <div class="proj-section" id="proj-wrap" style="display:none;"></div>
 
     <!-- SECTION 5: WHAT IS WORKING -->
     <div class="working-section">
@@ -1046,7 +1096,7 @@
       <ol class="next-steps">
         <li><b>Today: print the one-page snapshot</b> and put it where you will see it every day.<button class="btn-days" type="button" onclick="printSnapshot()">Print the snapshot</button></li>
         <li><b>Today: put the three fixes in your calendar,</b> with a name against each one.<button class="btn-days" type="button" onclick="calendarFixes()">Add to my calendar</button></li>
-        <li><b><span id="next-monday">Next Monday</span>: come back for your next three.</b> Retake the diagnostic, see your scores move, and get the next three fixes.<button class="btn-days ghost" type="button" onclick="retakeDiagnostic()">Retake next week</button></li>
+        <li><b><span id="next-monday">Next Monday</span>: check in and unlock your next three.</b> Open FIXLO on this device, tick off the fixes you finished, update your answers and watch your scores move.<button class="btn-days ghost" type="button" onclick="retakeDiagnostic()">Retake next week</button></li>
       </ol>
       <p class="next-foot">Fix three things. Every week.</p>
     </div>
@@ -1097,7 +1147,7 @@ const MODULES = [
     tagline:'The foundation everything else rests on.',
     intro:'Assesses your cash visibility, buffer, margin, debtor management, tax set-aside, client reliance and cover if you can\'t trade, the areas that most directly determine whether your business survives and grows.',
     questions:[
-      {id:'cf2',type:'choice',text:'When did you last know exactly how many weeks of cash runway you have?',opts:[{e:'😬',l:'Never or rarely',s:'No regular tracking',neg:true},{e:'📅',l:'Quarterly review',s:'Reactive, not proactive',neg:true},{e:'📊',l:'Monthly check',s:'Reasonable visibility',neg:false},{e:'⚡',l:'Weekly or daily',s:'Strong cash awareness',neg:false}]},
+      {id:'cf2',type:'choice',text:'When did you last know exactly how many weeks of cash runway you have?',opts:[{e:'⚡',l:'Weekly or daily',s:'Strong cash awareness',neg:false},{e:'📊',l:'Monthly check',s:'Reasonable visibility',neg:false},{e:'📅',l:'Quarterly review',s:'Reactive, not proactive',neg:true},{e:'😬',l:'Never or rarely',s:'No regular tracking',neg:true}]},
       {id:'cf3',type:'slider',text:'How confident are you that your gross margin is at or above your industry average?',lo:'Not at all',hi:'Very confident',default:5},
       {id:'cf4',type:'choice',text:'How long does it typically take to collect payment after invoicing?',opts:[{e:'✅',l:'Under 30 days',s:'Strong debtor management',neg:false},{e:'😐',l:'30–45 days',s:'Room to improve',neg:false},{e:'😬',l:'45–60 days',s:'Cash drag building',neg:true},{e:'🚨',l:'Over 60 days',s:'Significant cash risk',neg:true}]},
       {id:'cf5',type:'choice',text:'If sales stopped tomorrow, how many weeks of fixed costs could you cover from the cash you hold now?',opts:[{e:'✅',l:'More than 12 weeks',s:'Strong cushion',neg:false},{e:'📊',l:'6 to 12 weeks',s:'Reasonable cushion',neg:false},{e:'😬',l:'2 to 6 weeks',s:'Thin cushion',neg:true},{e:'🚨',l:'Under 2 weeks',s:'No room for a bad month',neg:true}]},
@@ -1372,7 +1422,7 @@ function buildSidebar() {
 }
 
 function switchScreen(id) {
-  document.querySelectorAll('#intro-screen,#assessment-screen,#generating-screen,#report-screen').forEach(s=>s.style.display='none');
+  document.querySelectorAll('#intro-screen,#checkin-screen,#assessment-screen,#generating-screen,#report-screen').forEach(s=>s.style.display='none');
   document.getElementById(id).style.display = id==='assessment-screen'?'block':'block';
   if(id==='assessment-screen') document.getElementById(id).style.display='block';
   window.scrollTo(0,0);
@@ -1410,7 +1460,7 @@ function showModule(idx) {
 
   m.questions.forEach((q,qi) => {
     const gn = MODULES.slice(0,idx).reduce((a,mm)=>a+mm.questions.length,0)+qi+1;
-    html += `<div class="q-block"><div class="q-num">Question ${gn} of ${MODULES.reduce((a,mm)=>a+mm.questions.length,0)}</div><div class="q-text">${qText(q)}</div>`;
+    html += `<div class="q-block"><div class="q-num">Question ${gn} of ${MODULES.reduce((a,mm)=>a+mm.questions.length,0)}</div><div class="q-text">${qText(q)}</div>${carryNote(q.id)}`;
     if(q.type==='slider') {
       const sv = (answers[m.id]||{})[q.id]?.val || q.default;
       html += `<div class="slider-wrap">
@@ -1693,6 +1743,7 @@ function renderStructuredFixes(fixes, worst, best) {
   renderFixCards(fixes.slice(0,3).map(function(f,i){
     return Object.assign({}, f, {num:i+1, timing:f.timing||('Fix '+(i+1))});
   }));
+  renderProjection(fixes.slice(0,3));
 
   var bestScore = moduleScores[best.id];
   document.getElementById('working-text').textContent =
@@ -1719,7 +1770,7 @@ function renderFixCards(fixes) {
     card += '<div style="display:flex;align-items:stretch;gap:0;">';
     card += '<div class="fix-card-num ' + numCls[i] + '">' + (i+1) + '</div>';
     card += '<div style="flex:1;padding:14px 20px;background:white;border-bottom:1px solid var(--border);">';
-    card += '<div class="fix-card-timing">' + timingLabel + '</div>';
+    card += '<div class="fix-card-timing">' + timingLabel + (f.carried ? ' · carried over from last week' : '') + '</div>';
     card += '<div class="fix-card-title">' + f.title + '</div>';
     card += '</div></div>';
     card += '<div class="fix-card-body">';
@@ -1799,8 +1850,11 @@ function showReport(reportText, worst, best) {
       ${arc}
       <div class="score-tile-num ${sc}">${s}</div>
       <div class="score-tile-status">${scoreLabel(s)}</div>
+      ${deltaChip(m.id, s)}
     </div>`;
   });
+
+  renderTrend(overall);
 
   // Radar bars
   const bars = document.getElementById('radar-bars');
@@ -1900,7 +1954,7 @@ function qText(q){ var c = userData && userData.countryCode; return (q.textBy &&
 // Choice questions: one entry per option, [finding, severity 1-3] or null when the answer is fine.
 // Slider questions: one finding used when the answer is in the weak half.
 const FINDINGS = {
-  cf2:[["You rarely or never work out how many weeks of cash you have left.",3],["You check your cash runway quarterly, which can be too late to act on a shortfall.",2],null,null],
+  cf2:[null,null,["You check your cash runway quarterly, which can be too late to act on a shortfall.",2],["You rarely or never work out how many weeks of cash you have left.",3]],
   cf3:'You\'re not confident your gross margin is where it should be, which usually means it isn\'t being measured by service or product.',
   cf4:[null,null,["Clients take 45 to 60 days to pay, so you are funding their cash flow.",2],["Clients take over 60 days to pay. That is a serious drain on your cash.",3]],
   cf5:[null,null,["Your cash would cover fixed costs for less than six weeks if sales stopped, which leaves little room for a slow month.",2],["Your cash would cover less than two weeks of fixed costs, so one late payment or quiet week could leave you short.",3]],
@@ -2105,11 +2159,16 @@ function weakItems(){
 
 function pickFixesV2(){
   var items = weakItems(), picked = [], used = {};
-  var cash = items.filter(function(i){ return i.mid === 'cashflow'; })[0];
+  var open = (window._carry && window._carry.open) || [];
+  var isOpen = function(i){ return open.indexOf(i.qid) >= 0; };
+  var cashItems = items.filter(function(i){ return i.mid === 'cashflow'; });
+  var cash = cashItems.filter(isOpen)[0] || cashItems[0];
   if(cash){ picked.push(cash); used.cashflow = 1; }
+  // Unfinished fixes from last week come next, while the answer still shows the gap.
+  items.filter(isOpen).forEach(function(i){ if(picked.length < 3 && picked.indexOf(i) < 0 && !used[i.mid]){ picked.push(i); used[i.mid] = 1; } });
   items.forEach(function(i){ if(picked.length < 3 && !used[i.mid]){ picked.push(i); used[i.mid] = 1; } });
   items.forEach(function(i){ if(picked.length < 3 && picked.indexOf(i) < 0) picked.push(i); });
-  var fixes = picked.map(function(i){ var f = fixFor(i.qid); return {zone:i.mid, zoneName:i.mname, why:i.text, title:f.t, steps:f.steps, time:f.time, done:f.done, leave:LEAVE[i.qid]||'', desc:i.text, impact:''}; });
+  var fixes = picked.map(function(i){ var f = fixFor(i.qid); return {qid:i.qid, carried:isOpen(i), zone:i.mid, zoneName:i.mname, why:i.text, title:f.t, steps:f.steps, time:f.time, done:f.done, leave:LEAVE[i.qid]||'', desc:i.text, impact:''}; });
   var k = 0;
   while(fixes.length < 3){ var mf = MAINTAIN_FIXES[k]; fixes.push({zone:'maintain', zoneName:'Maintenance', why:'Your answers show no gap here. Keep it that way with a light check.', title:mf.t, steps:mf.steps, time:mf.time, done:mf.done, leave:MAINTAIN_LEAVE[k]||'', desc:'', impact:''}); k++; }
   return fixes;
@@ -2178,14 +2237,18 @@ function saveRunAndDelta(overall){
   if(window._resumeRun){ // returning from payment: same run, already saved
     window._fixloRunId = window._resumeRun.id; window._planStart = new Date(window._resumeRun.start);
     var pi = -1; hist.forEach(function(h, i){ if(h.id === window._resumeRun.id) pi = i; });
-    var pv = pi > 0 ? hist[pi-1] : null, de = document.getElementById('rc-delta');
+    var pv = pi > 0 ? hist[pi-1] : null, de = document.getElementById('rc-delta'); window._prevRun = pv;
     if(de) de.textContent = pv ? ('Last time '+pv.overall+' on '+pv.date+' ('+(overall-pv.overall>=0?'+':'')+(overall-pv.overall)+')') : 'First run. Retake next week to see the change.';
     return; }
   var prev = hist.length ? hist[hist.length-1] : null;
+  window._prevRun = prev;
   window._fixloRunId = 'r'+Date.now();
   window._planStart = new Date();
   var scores = {}; MODULES.forEach(function(m){ scores[m.id] = moduleScores[m.id]; });
-  hist.push({id:window._fixloRunId, date:new Date().toLocaleDateString('en-NZ',{day:'numeric',month:'long',year:'numeric'}), overall:overall, scores:scores});
+  var savedFixes = (window._fallbackFixes || []).slice(0,3).map(function(f){ return {qid:f.qid||null, zone:f.zone, zoneName:f.zoneName, title:f.title}; });
+  hist.push({id:window._fixloRunId, date:new Date().toLocaleDateString('en-NZ',{day:'numeric',month:'long',year:'numeric'}), overall:overall, scores:scores,
+    answers:JSON.parse(JSON.stringify(answers)), fixes:savedFixes, done:{},
+    profile:{name:userData.name, biz:userData.biz, sector:userData.sector, revenue:userData.revenue, staff:userData.staff, code:userData.countryCode}});
   store('history', hist.slice(-26));
   var el = document.getElementById('rc-delta');
   if(el) el.textContent = prev ? ('Last time '+prev.overall+' on '+prev.date+' ('+(overall-prev.overall>=0?'+':'')+(overall-prev.overall)+')') : 'First run. Retake next week to see the change.';
@@ -2198,6 +2261,7 @@ function copyPlan(){
 }
 
 function retakeDiagnostic(){
+  if(!window._sample && showCheckin()){ window.scrollTo(0,0); return; }
   answers = {}; moduleScores = {}; currentModule = 0; userNumbers = {};
   startTime = Date.now();
   buildSidebar(); switchScreen('assessment-screen'); showModule(0); startTimer();
@@ -2407,7 +2471,7 @@ function calendarFixes(){
   });
   var nx = new Date(window._planStart || now); nx.setDate(nx.getDate() + 7); nx.setHours(0,0,0,0);
   ev.push(['BEGIN:VEVENT','UID:fixlo-' + (window._fixloRunId || 'r0') + '-next@fixlo-advisory.com','DTSTAMP:' + dtstamp,'DTSTART:' + stamp(nx, 9),'DTEND:' + stamp(nx, 9).replace(/T09/, 'T09').replace(/0000$/, '3000'),
-    'SUMMARY:' + esc('FIXLO: your next three fixes'),'DESCRIPTION:' + esc('Retake the diagnostic for next week\'s three fixes: ' + siteBase()),'END:VEVENT'].join('\r\n'));
+    'SUMMARY:' + esc('FIXLO check-in: did you finish your three fixes?'),'DESCRIPTION:' + esc('Open FIXLO on the same device, tick off the fixes you finished and unlock this week\'s three: ' + siteBase() + 'diagnostic.html'),'END:VEVENT'].join('\r\n'));
   var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FIXLO//Three fixes//EN','CALSCALE:GREGORIAN'].concat(ev).concat(['END:VCALENDAR']).join('\r\n');
   var blob = new Blob([ics], {type:'text/calendar'}), a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = 'fixlo-three-fixes.ics'; document.body.appendChild(a); a.click();
@@ -2433,16 +2497,16 @@ function fxCount(name){
 document.addEventListener('DOMContentLoaded', function(){ if(COUNTER_CODE) document.querySelectorAll('.fx-count-note').forEach(function(e){ e.hidden = false; }); });
 
 // ══ SAMPLE REPORT: diagnostic.html?sample=1 shows a full example for a made-up business ══
-const SAMPLE_ANSWERS = {cf2:1, cf3:5, cf4:2, cf5:2, cf6:1, cf7:2, cf8:2, cf9:1, op2:1, op3:6, op4:1, tm1:6, tm2:2, tm3:7, tm4:1, gr1:5, gr2:2, gr3:4, gr4:0, di1:4, di2:1, cy1:2, cy2:1, cy3:3, cy4:1, cy6:3, co1:1, co2:1, co3:2, co4:1};
+const SAMPLE_ANSWERS = {cf2:2, cf3:5, cf4:2, cf5:2, cf6:1, cf7:2, cf8:2, cf9:1, op2:1, op3:6, op4:1, tm1:6, tm2:2, tm3:7, tm4:1, gr1:5, gr2:2, gr3:4, gr4:0, di1:4, di2:1, cy1:2, cy2:1, cy3:3, cy4:1, cy6:3, co1:1, co2:1, co3:2, co4:1};
 // One made-up business per country, so each owner sees an example from home.
 const SAMPLE_BIZ = {
   NZ:{ name:'Sam',   biz:'Harbour Electrical', place:'Auckland',     sector:'Construction & Trades', revenue:'1M – 3M', staff:'6–20' },
   // A Brisbane cafe: takings arrive at the till, so debtors are fine; the pressure is margin, pricing, the award and key staff.
   AU:{ name:'Jess',  biz:'Wattle & Ward Café', place:'Brisbane',     sector:'Hospitality & Tourism', revenue:'500K – 1M', staff:'6–20',
-       answers:{cf2:2, cf3:3, cf4:0, cf5:2, cf6:1, cf7:0, cf8:1, cf9:1, op2:0, op3:8, op4:1, tm1:5, tm2:2, tm3:5, tm4:1, gr1:5, gr2:2, gr3:4, gr4:0, di1:6, di2:1, cy1:0, cy2:0, cy3:2, cy4:1, cy6:1, co1:0, co2:1, co3:1, co4:0} },
+       answers:{cf2:1, cf3:3, cf4:0, cf5:2, cf6:1, cf7:0, cf8:1, cf9:1, op2:0, op3:8, op4:1, tm1:5, tm2:2, tm3:5, tm4:1, gr1:5, gr2:2, gr3:4, gr4:0, di1:6, di2:1, cy1:0, cy2:0, cy3:2, cy4:1, cy6:1, co1:0, co2:1, co3:1, co4:0} },
   // A Cape Town tour operator: deposits up front, but a seasonal winter dip, guest passport details held, and seasonal guides on old contracts.
   ZA:{ name:'Thabo', biz:'Fynbos Coast Tours', place:'Cape Town',    sector:'Hospitality & Tourism', revenue:'3M – 10M', staff:'6–20',
-       answers:{cf2:0, cf3:5, cf4:0, cf5:1, cf6:0, cf7:1, cf8:1, cf9:2, op2:0, op3:7, op4:1, tm1:4, tm2:2, tm3:6, tm4:1, gr1:6, gr2:1, gr3:5, gr4:2, di1:4, di2:1, cy1:1, cy2:0, cy3:1, cy4:2, cy6:2, co1:0, co2:2, co3:2, co4:0} }
+       answers:{cf2:3, cf3:5, cf4:0, cf5:1, cf6:0, cf7:1, cf8:1, cf9:2, op2:0, op3:7, op4:1, tm1:4, tm2:2, tm3:6, tm4:1, gr1:6, gr2:1, gr3:5, gr4:2, di1:4, di2:1, cy1:1, cy2:0, cy3:1, cy4:2, cy6:2, co1:0, co2:2, co3:2, co4:0} }
 };
 // The same sample in another industry: diagnostic.html?sample=1&country=ZA&sector=agri
 const SAMPLE_SECTOR = {
@@ -2511,6 +2575,102 @@ function preselectCountry(){
 }
 if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', preselectCountry); } else { preselectCountry(); }
 if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', runSample); } else { runSample(); }
+
+// ══ ACCOUNTABILITY AND PROGRESS (Dec 2026). Everything below stays in the owner's browser. ══
+function lastRun(){ var h = store('history') || []; for(var i = h.length - 1; i >= 0; i--){ if(h[i].fixes && h[i].fixes.length && h[i].profile) return h[i]; } return null; }
+function showCheckin(){
+  var r = lastRun(), el = document.getElementById('checkin-screen'); if(!r || !el) return false;
+  var done = r.done || {};
+  document.getElementById('ci-title').textContent = r.profile.name ? 'Welcome back, ' + r.profile.name + '.' : 'Welcome back.';
+  document.getElementById('ci-sub').textContent = 'Did you finish the three fixes you set for ' + (r.profile.biz || 'your business') + ' on ' + r.date + '? Tick each one you completed, then unlock this week\'s three.';
+  document.getElementById('ci-list').innerHTML = r.fixes.map(function(f, i){
+    return '<label class="ci-item' + (done[i] ? ' checked' : '') + '"><input type="checkbox" data-i="' + i + '"' + (done[i] ? ' checked' : '') + ' onchange="this.parentNode.classList.toggle(\'checked\', this.checked)"><span><b>Fix ' + (i + 1) + ': ' + escH(f.title) + '</b><small>' + escH(f.zoneName || '') + '</small></span></label>';
+  }).join('');
+  switchScreen('checkin-screen');
+  return true;
+}
+function unlockWeek(){
+  var r = lastRun(); if(!r) return;
+  var done = {}; document.querySelectorAll('#ci-list input').forEach(function(x){ done[+x.getAttribute('data-i')] = x.checked; });
+  var h = store('history') || []; h.forEach(function(e){ if(e.id === r.id) e.done = done; }); store('history', h);
+  var p = r.profile, cd = COUNTRY_DATA[p.code], card = document.querySelector('.country-card[data-code="' + p.code + '"]');
+  if(card && cd) selectCountry(card, p.code, cd.label, cd.currency);
+  document.getElementById('f-name').value = p.name || ''; document.getElementById('f-biz').value = p.biz || '';
+  document.getElementById('f-sector').value = p.sector || ''; document.getElementById('f-revenue').value = (p.revenue && p.revenue !== 'not specified') ? p.revenue : ''; document.getElementById('f-staff').value = (p.staff && p.staff !== 'not specified') ? p.staff : '';
+  var carry = { done:[], open:[], titles:{} };
+  r.fixes.forEach(function(f, i){ if(!f.qid) return; carry.titles[f.qid] = f.title; (done[i] ? carry.done : carry.open).push(f.qid); });
+  window._carry = carry;
+  fxCount('checkin-unlock');
+  startAssessment();
+  answers = JSON.parse(JSON.stringify(r.answers || {}));
+  showModule(0); updateProgress();
+}
+function startFresh(){ window._carry = null; switchScreen('intro-screen'); window.scrollTo(0,0); }
+function carryNote(qid){
+  var c = window._carry; if(!c || !c.titles[qid]) return '';
+  if(c.done.indexOf(qid) >= 0) return '<div class="carry-note done">You marked “' + escH(c.titles[qid]) + '” as done. If things have changed, update this answer.</div>';
+  return '<div class="carry-note open">Still open from last week: “' + escH(c.titles[qid]) + '”. It stays on your list until it\'s done.</div>';
+}
+// Illustrative earlier scores for the example reports only, clearly labelled. Never used for a real owner.
+function sampleEarlier(){ var e = {}; MODULES.forEach(function(m, i){ e[m.id] = Math.max(10, moduleScores[m.id] - [12, 6, 4, 9, 3, 15, 8][i % 7]); }); return e; }
+function deltaChip(mid, s){
+  var prev = window._sample ? {scores:sampleEarlier()} : window._prevRun;
+  if(!prev || !prev.scores || prev.scores[mid] === undefined) return '';
+  var d = s - prev.scores[mid], when = window._sample ? 'in 4 weeks' : 'since last time';
+  if(d > 0) return '<div class="score-delta up">▲ ' + d + ' ' + when + '</div>';
+  if(d < 0) return '<div class="score-delta down">▼ ' + (-d) + ' ' + when + '</div>';
+  return '<div class="score-delta flat">No change ' + when + '</div>';
+}
+function renderTrend(overall){
+  var el = document.getElementById('trend-wrap'); if(!el) return;
+  var pts;
+  if(window._sample){ var e = sampleEarlier(), base = Math.round(MODULES.reduce(function(a, m){ return a + e[m.id]; }, 0) / MODULES.length);
+    pts = [base, base + Math.round((overall - base) * 0.35), base + Math.round((overall - base) * 0.7), overall].map(function(v, i){ return {v:v, l:'Week ' + (i + 1)}; }); }
+  else { var h = (store('history') || []).slice(-8); if(h.length < 2){ el.innerHTML = ''; return; } pts = h.map(function(x){ return {v:x.overall, l:x.date.replace(/ \d{4}$/, '')}; }); }
+  var W = 640, H = 170, L = 40, R = 46, T = 22, B = 30, n = pts.length;
+  var X = function(i){ return L + (n === 1 ? 0 : i * (W - L - R) / (n - 1)); }, Y = function(v){ return T + (100 - v) * (H - T - B) / 100; };
+  var line = pts.map(function(p, i){ return X(i) + ',' + Y(p.v); }).join(' ');
+  var grid = [0, 45, 70, 100].map(function(g){ return '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="#D9DFE3"/><text x="' + (L - 8) + '" y="' + (Y(g) + 4) + '" text-anchor="end" font-size="11" fill="#66737C">' + g + '</text>'; }).join('');
+  var dots = pts.map(function(p, i){ return '<circle cx="' + X(i) + '" cy="' + Y(p.v) + '" r="4.5" fill="#1F4E6B"/><text x="' + X(i) + '" y="' + (Y(p.v) - 10) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1E2A32">' + p.v + '</text><text x="' + X(i) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="#66737C">' + escH(p.l) + '</text>'; }).join('');
+  el.innerHTML = '<div class="trend"><h3>' + (window._sample ? 'How progress shows over time' : 'Your overall score, week by week') + '</h3><p>' + (window._sample ? 'Illustration for the made-up example business. Your own chart builds up each time you check in on this device.' : 'Each point is one check-in on this device.') + '</p>' +
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:640px;display:block" role="img" aria-label="Overall score over time">' + grid + '<polyline points="' + line + '" fill="none" stroke="#1F4E6B" stroke-width="2.5"/>' + dots + '</svg></div>';
+}
+// What the three fixes could do: each fixed answer moves just past the point where it raises a concern.
+function projectedScores(fixes){
+  var saved = JSON.parse(JSON.stringify(answers)), out = {};
+  fixes.forEach(function(f){
+    if(!f.qid) return; var m = MODULES.find(function(x){ return x.id === f.zone; }); if(!m) return;
+    var q = m.questions.find(function(x){ return x.id === f.qid; }); if(!q) return;
+    if(!answers[m.id]) answers[m.id] = {};
+    if(q.type === 'slider') answers[m.id][q.id] = {val:q.invert ? 5 : 6, type:'slider', invert:!!q.invert};
+    else { var idx = -1; q.opts.forEach(function(o, k){ if(!o.neg) idx = k; }); if(idx >= 0) answers[m.id][q.id] = {idx:idx, neg:false, type:'choice'}; }
+  });
+  MODULES.forEach(function(m){ out[m.id] = calcScore(m.id); });
+  answers = saved; return out;
+}
+function renderProjection(fixes){
+  var el = document.getElementById('proj-wrap'); if(!el) return;
+  var real = fixes.filter(function(f){ return f.qid; }); if(!real.length){ el.style.display = 'none'; return; }
+  var proj = projectedScores(real), seen = {}, rows = '';
+  real.forEach(function(f){ if(seen[f.zone]) return; seen[f.zone] = 1;
+    var now = moduleScores[f.zone], to = proj[f.zone]; if(to <= now) return;
+    var m = MODULES.find(function(x){ return x.id === f.zone; });
+    rows += '<div class="proj-row"><div class="proj-name">' + escH(m.name) + '</div><div class="proj-track"><div class="proj-now" style="width:' + now + '%"></div><div class="proj-gain" style="left:' + now + '%;width:' + (to - now) + '%"></div></div><div class="proj-nums">' + now + ' → <span>' + to + '</span></div></div>'; });
+  if(!rows){ el.style.display = 'none'; return; }
+  var oNow = Math.round(MODULES.reduce(function(a, m){ return a + moduleScores[m.id]; }, 0) / MODULES.length), oTo = Math.round(MODULES.reduce(function(a, m){ return a + proj[m.id]; }, 0) / MODULES.length);
+  rows += '<div class="proj-row"><div class="proj-name">Overall score</div><div class="proj-track"><div class="proj-now" style="width:' + oNow + '%"></div><div class="proj-gain" style="left:' + oNow + '%;width:' + Math.max(0, oTo - oNow) + '%"></div></div><div class="proj-nums">' + oNow + ' → <span>' + oTo + '</span></div></div>';
+  el.innerHTML = '<div class="section-band" style="margin:-32px -48px 22px;"><span class="section-band-num">↑</span><span class="section-band-title">What This Week\'s Fixes Could Do</span><span class="section-band-sub">Finish them, check in, watch the scores move</span></div>' +
+    '<p class="proj-lead">Finish this week\'s three fixes, then check in next week and update your answers. Based on your own answers, these scores would rise to about:</p>' + rows +
+    '<p class="proj-foot">An estimate, not a promise. It assumes each fixed answer moves just past the point where it raises a concern. Your actual score changes only when you check in and your answers change.</p>';
+  el.style.display = 'block';
+}
+function initCheckin(){
+  var params; try{ params = new URLSearchParams(location.search); }catch(e){ params = null; }
+  if(params && (params.get('sample') || params.get('paid'))) return;
+  showCheckin();
+}
+if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', initCheckin); } else { initCheckin(); }
+
 
 // On phones, keep the current module's chip in view in the scrolling strip.
 (function(){ if(typeof showModule !== 'function') return; var orig = showModule;
